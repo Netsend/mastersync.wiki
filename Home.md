@@ -11,3 +11,7 @@ And checkout the imsg messaging framework:
 Maybe use websockets:
 * https://www.npmjs.org/package/ws
 * https://www.npmjs.org/package/faye-websocket
+
+Check gryphon and other auth methods:
+* http://seanmonstar.com/post/87709828215/firefox-accounts-oauth-explorations
+* https://github.com/seanmonstar/gryphon
