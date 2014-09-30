@@ -10,3 +10,4 @@ And checkout the imsg messaging framework:
 
 Maybe use websockets:
 * https://www.npmjs.org/package/ws
+* https://www.npmjs.org/package/faye-websocket
