@@ -3,8 +3,10 @@ Welcome to the mastersync wiki!
 Prepare a privilege separated IPC workflow that can traverse the internet.
 See privilege separation (possibly to read the oplog with db "admin" privileges):
 * http://www.citi.umich.edu/u/provos/papers/privsep.pdf
+
 And checkout the imsg messaging framework:
 * ftp://ftp.irisa.fr/pub/OpenBSD/src/lib/libutil/imsg.h
 * ftp://ftp.irisa.fr/pub/OpenBSD/src/lib/libutil/imsg.c
+
 Maybe use websockets:
 * https://www.npmjs.org/package/ws
