@@ -1,4 +1,4 @@
-Welcome to the mastersync wiki!
+# TODO
 
 Prepare a privilege separated IPC workflow that can traverse the internet.
 See privilege separation (possibly to read the oplog with db "admin" privileges):
