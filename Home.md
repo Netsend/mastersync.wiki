@@ -5,6 +5,7 @@ Prepare a privilege separated IPC workflow that can traverse the internet.
 IPC:
 * [Advanced Programming in the UNIX environment](http://www.apuebook.com/)
 * [Interprocess Communication in the Ninth Edition Unix System](http://cm.bell-labs.com/cm/cs/who/dmr/spe.pdf)
+* https://nikhilm.github.io/uvbook/processes.html#pipes
 
 Privilege separation:
 * [Preventing Privilege Escalation](http://www.citi.umich.edu/u/provos/papers/privsep.pdf)
