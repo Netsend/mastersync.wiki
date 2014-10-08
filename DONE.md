@@ -25,6 +25,3 @@ Check gryphon and other auth methods (preferably pubkey):
 
 Plan
 * let a privileged process read the oplog and spawn Versioned Collection processes with only read access on the oplog to their own collection and write access to their own DAG, all based on MongoDB database auth.
-
-
-[[TODO]]
