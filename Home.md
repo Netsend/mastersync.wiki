@@ -1,2 +1,2 @@
-* [[TODO]]
-* [[DONE]]
+* [[Todo]]
+* [[Done]]
