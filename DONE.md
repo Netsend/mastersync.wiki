@@ -1,4 +1,4 @@
-Research IPC and privilege separation to support building _a network bound privilege separated IPC workflow that can be optimized for local host traffic_.
+Research IPC and privilege separation to support building _a network bound privilege separated IPC workflow that can be optimized for local host traffic_. Proposal: [[Mastersync processes]]
 
 IPC:
 * [Advanced Programming in the UNIX environment](http://www.apuebook.com/) (ch. 15, 16 and 17 on IPC and Unix domain sockets)
