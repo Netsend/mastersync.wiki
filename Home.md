@@ -4,7 +4,7 @@ A network bound privilege separated IPC workflow that can be optimized for local
 Proposal: [[Mastersync processes]]
 
 IPC:
-* [Advanced Programming in the UNIX environment](http://www.apuebook.com/)
+* [Advanced Programming in the UNIX environment](http://www.apuebook.com/) (ch. 15, 16 and 17 on IPC and Unix domain sockets)
 * [Interprocess Communication in the Ninth Edition Unix System](http://cm.bell-labs.com/cm/cs/who/dmr/spe.pdf)
 * https://nikhilm.github.io/uvbook/processes.html#pipes
 
