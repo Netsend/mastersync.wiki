@@ -1,7 +1,7 @@
 # TODO
 
 A network bound privilege separated IPC workflow that can be optimized for local host traffic.
-Proposal: [[Mastersync-processes]]
+Proposal: [[Mastersync processes]]
 
 IPC:
 * [Advanced Programming in the UNIX environment](http://www.apuebook.com/)
