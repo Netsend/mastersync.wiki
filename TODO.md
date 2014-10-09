@@ -2,7 +2,7 @@ WebSockets can not be passed over IPC (at least not the WebSocket objects create
 
 Research wire protocols that supports binary data as well as date types:
 * JSON (no support for binary data and dates)
-* [BSON](http://bsonspec.org/) ([js-bson](https://www.npmjs.org/package/bson), [buffalo](https://www.npmjs.org/package/buffalo))
+* [BSON](http://bsonspec.org/) ([js-bson](https://www.npmjs.org/package/bson), [buffalo](https://www.npmjs.org/package/buffalo), [basalt](https://www.npmjs.org/package/basalt))
   * BSON blog post http://blog.mongodb.org/post/114440717/bson
   * BSON and Data Interchange http://blog.mongodb.org/post/9333386434/bson-and-data-interchange
   * mailing list https://groups.google.com/forum/#!forum/bson
