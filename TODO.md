@@ -1,7 +1,7 @@
 WebSockets can not be passed over IPC (at least not the WebSocket objects created by [ws](https://www.npmjs.org/package/ws)) nor does ws support opening a WebSocket server on a AF_UNIX socket. Consider opening a standard nodejs [TCP-server](http://nodejs.org/api/net.html#net_net_createserver_options_connectionlistener) (that supports AF_UNIX sockets) with a simple wire protocol that supports JSON-like objects but extended with a "date"-type.
 
 Research wire protocols that supports binary data as well as date types:
-* JSON (no support for binary data and dates) use for auth only so no extra parsing is needed in the unprivileged child
+* JSON (no support for binary data and dates) use for auth only so no extra parsing lib is needed in the unprivileged child
 * [BSON](http://bsonspec.org/) ([js-bson](https://www.npmjs.org/package/bson), [buffalo](https://www.npmjs.org/package/buffalo), [basalt](https://www.npmjs.org/package/basalt))
   * BSON blog post http://blog.mongodb.org/post/114440717/bson
   * BSON and Data Interchange http://blog.mongodb.org/post/9333386434/bson-and-data-interchange
