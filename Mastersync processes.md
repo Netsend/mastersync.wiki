@@ -1,6 +1,6 @@
-**Network bound privilege separated IPC workflow**
+**Mastersync privilege separation**
 
-Privileges per process:
+Mastersync is split into three different kind of processes, each with it's own set of privileges:
 * privileged
   * read password database
   * read oplog
@@ -11,6 +11,8 @@ Privileges per process:
   * write to local database
   * send BSON objects over authenticated incoming connections
 
+![flow chart](https://www.netsend.nl/mastersync_flow_chart.svg)
+
 The privileged process is started as root, spawns VCs and a connection handler and chroots itself right after that. An IPC channel is keept open during the whole lifetime of the process to each spawned process. Each spawned process chroots and drops privileges right after all needed modules are included.
 
 When the privileged process spawns a Versioned Collection privileged process it also opens an oplog reader for that database and passes each oplog BSON object to the VC process via IPC.
@@ -20,5 +22,3 @@ The privileged process uses it's IPC channel with the unprivileged connection ha
 This prevents:
 * escalation of the unprivileged process reading or writing to any database, since it has no database connection
 * VC privileged process reading anything from the oplog that is about another database
-
-![flow chart](https://www.netsend.nl/mastersync_flow_chart.svg)
