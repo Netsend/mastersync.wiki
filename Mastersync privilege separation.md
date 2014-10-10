@@ -1,7 +1,7 @@
 Mastersync is split into three different kind of processes, each with it's own set of privileges:
 * privileged
   * read password database
-  * read oplog
+  * read oplog (therefore all data)
 * unprivileged
   * handle incoming connections (over TCP of Unix domain socket)
   * parse incoming data as a line-separated JSON stream that should contain exactly one Auth request
