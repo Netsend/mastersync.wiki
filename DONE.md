@@ -2,7 +2,7 @@
 Find out how to build a network bound privilege separated IPC workflow that can be optimized for local host traffic.
 
 ### Result
-[[Mastersync processes]]
+[[Mastersync privilege separation]]
 
 ### Sources
 IPC:
