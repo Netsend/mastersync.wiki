@@ -2,6 +2,7 @@
 * whether to use symmetric or asymmetric auth:
   * consider classic bcrypt or script
   * check [Gryphon](https://github.com/seanmonstar/gryphon) (which uses [Ed25519](https://security.stackexchange.com/questions/50878/ecdsa-vs-ecdh-vs-ed25519-vs-curve25519))
+    * about oath/firefox accounts and gryphon: http://seanmonstar.com/post/87709828215/firefox-accounts-oauth-explorations
   * about nacl [The security impact
 of a new cryptographic library](http://cr.yp.to/highspeed/coolnacl-20120725.pdf)
 
