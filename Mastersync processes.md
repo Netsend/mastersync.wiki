@@ -1,8 +1,23 @@
-**A network bound privilege separated IPC workflow that can be optimized for local host traffic.**
+**Network bound privilege separated IPC workflow**
 
-Split privileges between reading the oplog and writing to a local database DAG and collection. This way the privileged process can read the oplog and create readable streams per database. Another unprivileged process can write to the local database and DAG only. This prevents escalation of the unprivileged process reading or writing to databases that it has no valid credentials for.
+Privileges per process:
+* privileged
+  * read password database
+  * read oplog
+* unprivileged
+  * handle incoming connections (over TCP of Unix domain socket)
+  * parse incoming data as a line-separated JSON stream that should contain exactly one Auth request
+* VC privilege (Versioned Collection)
+  * write to local database
+  * send BSON objects over authenticated incoming connections
 
-Furthermore run pre-auth websockets unprivileged and chrooted and do auth via a simple IPC scheme.
+The privileged process is started as root, spawns VCs and a connection handler and chroots itself right after that. An IPC channel is keept open during the whole lifetime of the process to each spawned process. Each spawned process chroots and drops privileges right after all needed modules are included.
+
+The privileged process uses it's IPC channel with the unprivileged connection handler to get new auth requests and connections. It uses the IPC channel with each VC privileged process to pass authenticated connections and oplog BSON objects that are for the given VC.
+
+This prevents:
+* escalation of the unprivileged process reading or writing to any database
+* VC privileged process reading anything from the oplog that is about another database
 
 ### privileged
 * access to full oplog (all write operations on all databases)
