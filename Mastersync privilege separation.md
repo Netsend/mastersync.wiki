@@ -4,7 +4,7 @@ Mastersync is split into three different kind of processes, each with it's own s
   * read oplog
 * unprivileged
   * handle incoming connections (over TCP of Unix domain socket)
-  * parse incoming data as a line-separated JSON stream that should contain exactly one Auth request
+  * parse incoming data as a line-separated JSON stream
 * VC privilege (Versioned Collection)
   * write to local database
   * send BSON objects over authenticated incoming connections
