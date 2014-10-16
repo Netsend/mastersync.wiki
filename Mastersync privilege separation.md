@@ -11,7 +11,7 @@ Mastersync is split into three different kind of processes, each with it's own s
 
 ![flow chart](https://www.netsend.nl/mastersync_flow_chart.svg)
 
-The privileged process is started as root, spawns VCs and a connection handler and chroots itself right after that. An IPC channel is keept open during the whole lifetime of the process to each spawned process. Each spawned process chroots and drops privileges right after all needed modules are included.
+The privileged process is started as root, spawns VCs and a connection handler and chroots itself right after that. An IPC channel is kept open during the whole lifetime of the process to each spawned process. Each spawned process chroots and drops privileges right after all needed modules are included.
 
 When the privileged process spawns a Versioned Collection privileged process it also opens an oplog reader for that database and passes each oplog BSON object to the VC process via IPC.
 
