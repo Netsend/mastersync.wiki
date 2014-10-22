@@ -19,7 +19,9 @@ Research wire protocols that supports binary data as well as date types:
   * BSON and Data Interchange http://blog.mongodb.org/post/9333386434/bson-and-data-interchange
   * mailing list https://groups.google.com/forum/#!forum/bson
   * usage example: https://github.com/christkv/mongodb-core/blob/master/lib/topologies/server.js#L455
-  * wire protocol parser: https://github.com/christkv/mongodb-core/blob/master/lib/connection/connection.js
+  * wire protocol parsers:
+    * https://github.com/christkv/mongodb-core/blob/master/lib/connection/connection.js
+    * https://github.com/EaterOfCode/BSONStream/blob/master/index.js
 * [Procol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers), a schema can probably be used to define a Date type
 * MessagePack, no [Date type](https://en.wikipedia.org/wiki/MessagePack#Data_types_and_syntax)
 
