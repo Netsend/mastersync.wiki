@@ -1,4 +1,4 @@
-Mastersync is split into three different kind of processes, each with it's own set of privileges:
+Mastersync is split into three different type of processes, each with it's own set of privileges:
 * privileged
   * read password database
   * read oplog
