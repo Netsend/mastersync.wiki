@@ -10,7 +10,7 @@ Mastersync is split into three different type of processes, each with it's own s
   * pass auth requests to the privileged parent for verification
 * VC privilege (Versioned Collection)
   * write to local database
-  * send BSON objects over authenticated incoming connections
+  * send requested data as BSON over authenticated incoming connections
 
 ![flow chart](https://www.netsend.nl/mastersync_flow_chart.svg)
 
