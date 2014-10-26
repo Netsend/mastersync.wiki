@@ -2,6 +2,7 @@ Mastersync is split into three different type of processes, each with it's own s
 * privileged
   * read password database
   * read oplog
+  * fork unprivileged and VC privileged children
 * unprivileged
   * handle incoming connections (over TCP or Unix domain socket)
   * parse incoming data as a line-separated JSON stream
