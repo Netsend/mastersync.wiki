@@ -14,7 +14,7 @@ Mastersync is split into three different type of processes, each with it's own s
 
 The privileged process is started as root. It opens an admin connection to the database, spawns VC children and an unprivileged child to handle incoming connections. Once all of this is done the privileged process chroots itself and drops privileges to the `ms` user and group. An IPC channel is kept open during the whole lifetime of the process to each spawned process. Each spawned process chroots and drops privileges right after all needed modules are included.
 
-When the privileged process spawns a Versioned Collection privileged process it also opens an oplog reader for that database and passes each oplog BSON object to the VC process via IPC.
+The privileged process creates a new OplogReader for each Versioned Collection it spawns. The oplog reader emits raw BSON documents and is piped to the VC instance via IPC (nodejs uses a socketpair).
 
 The privileged process uses it's IPC channel with the unprivileged connection handler to get new auth requests and connections. The privileged process does the verification (bcrypt) and if successful it passes the connection to the accompanying VC privileged process using it's IPC channel. The VC privileged process can then start sending it's data over the received connection.
 
