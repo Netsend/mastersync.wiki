@@ -5,7 +5,8 @@ Mastersync is split into three different type of processes, each with it's own s
   * fork unprivileged and VC privileged children
 * unprivileged
   * handle incoming connections (over TCP or Unix domain socket)
-  * parse incoming data as a line-separated JSON stream
+  * handle auth requests (parse incoming data as a line-separated JSON stream)
+  * pass auth requests to the privileged parent for verification
 * VC privilege (Versioned Collection)
   * write to local database
   * send BSON objects over authenticated incoming connections
