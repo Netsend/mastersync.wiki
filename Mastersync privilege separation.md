@@ -22,4 +22,4 @@ The privileged process uses it's IPC channel with the unprivileged connection ha
 
 This prevents:
 * escalation of the unprivileged process reading or writing to any database, since it has no database connection
-* VC privileged process reading anything from the oplog that is about another database, since it get's it's oplog objects over IPC (socketpair) and does not have database credentials to access the oplog by itself.
+* VC privileged process reading anything from the oplog that is about another database, since it get's it's oplog objects over stdin and does not have database credentials to access the oplog by itself.
