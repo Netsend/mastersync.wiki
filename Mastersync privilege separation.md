@@ -1,10 +1,10 @@
 Mastersync is split into three different type of processes, each with it's own set of privileges:
-* privileged
+* privileged ([server2 WIP](https://github.com/Netsend/mastersync/blob/privsep/lib/server2.js))
   * read password database
   * read oplog
   * fork unprivileged and VC privileged children
   * authenticate and authorize clients coming in via the unprivileged child
-* unprivileged ([preauth](https://github.com/Netsend/mastersync/blob/privsep/lib/preauth.js))
+* unprivileged ([preauth WIP](https://github.com/Netsend/mastersync/blob/privsep/lib/preauth.js))
   * handle incoming connections (over TCP or Unix domain socket)
   * handle auth requests (parse incoming data as a line-separated JSON stream)
   * pass auth requests to the privileged parent for verification
