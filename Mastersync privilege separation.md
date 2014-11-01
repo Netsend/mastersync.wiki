@@ -1,5 +1,5 @@
 Mastersync is split into three different type of processes, each with it's own set of privileges:
-* privileged ([server2](https://github.com/Netsend/mastersync/blob/privsep/lib/server2.js) wip)
+* privileged ([server2](https://github.com/Netsend/mastersync/blob/privsep/server2.js) wip)
   * read password database
   * read oplog
   * fork unprivileged and VC privileged children
