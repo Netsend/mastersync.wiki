@@ -18,7 +18,7 @@ The privileged process is started as root. It opens an admin connection to the d
 
 The privileged process creates a new [OplogReader](https://github.com/Netsend/mastersync/blob/master/lib/oplog_reader.js) for each Versioned Collection it spawns. The oplog reader emits raw BSON documents and is piped to the VC instance via IPC (nodejs uses a socketpair).
 
-The privileged process uses it's IPC channel with the unprivileged connection handler to get new auth requests and connections. The privileged process does the verification (bcrypt) and if successful it passes the connection to the accompanying VC privileged process using it's IPC channel. The VC privileged process can then start sending it's data over the received connection.
+The privileged process uses it's IPC channel with the unprivileged connection handler to get new [auth requests](https://github.com/Netsend/mastersync/blob/master/lib/auth_request.js) and connections. The privileged process does the verification (bcrypt) and if successful it passes a [data request](https://github.com/Netsend/mastersync/blob/master/lib/data_request.js) and the connection to the accompanying VC privileged process using it's IPC channel. The VC privileged process can then start sending it's data over the received connection.
 
 This prevents:
 * escalation of the unprivileged process reading or writing to any database, since it has no database connection
