@@ -19,7 +19,7 @@ of a new cryptographic library](http://cr.yp.to/highspeed/coolnacl-20120725.pdf)
 
 ## Research wire protocols
 ### Result
-Use BSON with a self implemented [BSON wire parser](https://www.npmjs.org/package/bson-stream)
+Use BSON with a self implemented [BSON wire parser](https://www.npmjs.org/package/bson-stream).
 
 ### Sources
 WebSockets can not be passed over IPC (at least not the WebSocket objects created by [ws](https://www.npmjs.org/package/ws)) nor does ws support opening a WebSocket server on a AF_UNIX socket. Consider opening a standard nodejs [TCP-server](http://nodejs.org/api/net.html#net_net_createserver_options_connectionlistener) (that supports AF_UNIX sockets) with a simple wire protocol that supports JSON-like objects but extended with a "date"-type.
