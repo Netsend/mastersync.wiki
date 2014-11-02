@@ -1,6 +1,6 @@
 ## Research auth schemes
 ### Result
-Use [bcrypt](https://www.npmjs.org/package/bcrypt)
+Use [bcrypt](https://www.npmjs.org/package/bcrypt), gryphon is too HTTP-centric.
 
 ### Sources
 * whether to use symmetric or asymmetric auth:
