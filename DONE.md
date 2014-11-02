@@ -11,6 +11,11 @@ Use [bcrypt](https://www.npmjs.org/package/bcrypt)
     * about nacl [The security impact
 of a new cryptographic library](http://cr.yp.to/highspeed/coolnacl-20120725.pdf)
   * about bcrypt rounds and scrypt in OpenBSD http://marc.info/?l=openbsd-tech&m=129249447809163&w=2
+  * bcrypt implementation speed [bcrypt](https://www.npmjs.org/package/bcrypt-speed)
+  * research bcrypt random seed weakness in different implementations:
+    * https://github.com/fpirsch/twin-bcrypt/issues/2 
+    * https://github.com/dcodeIO/bcrypt.js/issues/16
+    * https://github.com/rubycon/isaac.js/issues/2
 
 ## Research wire protocols
 ### Result
