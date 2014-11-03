@@ -8,3 +8,4 @@ Further sandbox preauth and VC.
 * checkout http://nodejs.org/api/vm.html
 * https://www.npmjs.org/package/contextify
 * Distributed Electronic Rights in JavaScript https://code.google.com/p/es-lab/downloads/detail?name=distr-erights-in-js.pdf
+* http://www.chromium.org/developers/design-documents/sandbox
