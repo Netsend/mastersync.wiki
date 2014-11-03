@@ -6,3 +6,4 @@
 Further sandbox preauth and VC.
 * look at https://github.com/bmeck/sandbox, https://groups.google.com/forum/#!searchin/nodejs/sandbox/nodejs/R4Jb5fon4ow/gnytMu3NtVMJ
 * checkout http://nodejs.org/api/vm.html
+* https://www.npmjs.org/package/contextify
