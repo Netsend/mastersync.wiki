@@ -24,4 +24,5 @@ This prevents:
 * escalation of the unprivileged process reading or writing to any database, since it has no database connection
 * VC privileged process reading anything from the oplog that is about another database, since it get's it's oplog objects over stdin and does not have database credentials to access the oplog by itself.
 
-nodejs mailing list discussion: https://groups.google.com/forum/#!topic/nodejs/6PDd8xU89xA
+
+Discussion: https://groups.google.com/forum/#!topic/nodejs/6PDd8xU89xA
