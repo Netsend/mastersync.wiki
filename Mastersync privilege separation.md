@@ -1,10 +1,19 @@
-Goal: mitigate exploitation of any bugs in the [bundled C/C++](https://github.com/joyent/node/tree/master/deps) code that ship with NodeJS that can be reached over the network (V8, libuv, OpenSSL etc.).
+### Goal
+mitigate exploitation of any bugs in the [bundled C/C++](https://github.com/joyent/node/tree/master/deps) code that ship with NodeJS that can be reached over the network (V8, libuv, OpenSSL etc.).
 
 How: principle of least privilege, split privileges between system processes:
-  * chroot to /var/empty
-  * drop to a system account that is only used for one specific type of process/privilege
-  * make sure any other environmental leaks are closed like open file descriptors etc.
+* chroot to /var/empty
+* drop to a system account that is only used for one specific type of process/privilege
+* make sure any other environmental leaks are closed like open file descriptors etc.
+* limit the attack vector to a single unnamed pipe (the IPC channel with the privileged parent)
+* further reduce the attack surface by utilizing an extremely simple authentication protocol:
+  * use a simple, easy to parse and bounds check "auth" packet
+  * accept exactly one auth packet per connection
+  * don't accept noise or multiple packets, disconnect if not everything is 100% correct
+  * disconnect on invalid credentials
+  * requires only two states per connection, either "authenticated" or "to-authenticate"
 
+### Design
 Mastersync is split into three different type of processes, each with it's own set of privileges:
 * privileged ([vs](https://github.com/Netsend/mastersync/blob/privsep/lib/versioned_system.js) wip)
   * read password database
