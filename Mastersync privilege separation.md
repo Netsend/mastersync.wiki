@@ -7,11 +7,11 @@ How: principle of least privilege, split privileges between system processes:
 * make sure any other environmental leaks are closed like open file descriptors etc.
 * limit the attack vector to a single unnamed pipe (the IPC channel with the privileged parent)
 * further reduce the attack surface by utilizing an extremely simple authentication protocol:
-  * use a simple, easy to parse and bounds check "auth" packet
+  * use a simple, easy to parse and bounds check "auth" packet (max 1024 bytes)
   * accept exactly one auth packet per connection
   * don't accept noise or multiple packets, disconnect if not everything is 100% correct
   * disconnect on invalid credentials
-  * requires only two states per connection, either "authenticated" or "to-authenticate"
+  * require only two states per connection, either "authenticated" or "to-authenticate"
 
 ### Design
 Mastersync is split into three different type of processes, each with it's own set of privileges:
