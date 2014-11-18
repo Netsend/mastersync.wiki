@@ -1,3 +1,7 @@
+**Status**
+
+This is a work in progress. The server is currently build in the [privsep](https://github.com/Netsend/mastersync/blob/privsep/) branch. Any feedback is welcome.
+
 **Goal**
 
 Mitigate exploitation of any bugs in the [bundled C/C++](https://github.com/joyent/node/tree/master/deps) code that ships with NodeJS and can be reached over the network (V8, libuv, OpenSSL etc.).
@@ -19,7 +23,7 @@ Principle of least privilege, split privileges between system processes:
 **Design**
 
 Mastersync is split into three different type of processes, each with it's own set of privileges:
-* privileged ([vs](https://github.com/Netsend/mastersync/blob/privsep/lib/versioned_system.js) wip)
+* privileged ([vs](https://github.com/Netsend/mastersync/blob/privsep/lib/versioned_system.js))
   * read password database
   * read oplog
   * fork unprivileged and VC privileged children
