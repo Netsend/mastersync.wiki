@@ -1,6 +1,6 @@
 **Status**
 
-This is a work in progress. The server is currently build in the [privsep](https://github.com/Netsend/mastersync/blob/privsep/) branch. Any feedback is welcome.
+This is a work in progress. The server is currently build in the [privsep](https://github.com/Netsend/mastersync/tree/privsep) branch. Any feedback is welcome.
 
 **Goal**
 
