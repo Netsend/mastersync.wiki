@@ -1,4 +1,9 @@
-**Goal: mitigate exploitation of any bugs in the [bundled C/C++](https://github.com/joyent/node/tree/master/deps) code that ship with NodeJS that can be reached over the network.**
+Goal: mitigate exploitation of any bugs in the [bundled C/C++](https://github.com/joyent/node/tree/master/deps) code that ship with NodeJS that can be reached over the network.
+
+How: principle of least privilege, split privileges between system processes:
+  * chroot to /var/empty
+  * drop to a system account that is only used for one specific type of process/privilege
+  * make sure any other environmental leaks are closed like open file descriptors etc.
 
 Mastersync is split into three different type of processes, each with it's own set of privileges:
 * privileged ([vs](https://github.com/Netsend/mastersync/blob/privsep/lib/versioned_system.js) wip)
@@ -16,9 +21,9 @@ Mastersync is split into three different type of processes, each with it's own s
 
 ![flow chart](https://www.netsend.nl/mastersync_flow_chart.svg)
 
-The privileged process is started as root. It opens an admin connection to the database, spawns VC children and an unprivileged child to handle incoming connections. Once all this is done the privileged process chroots itself and drops privileges to the `ms` user and group. An IPC channel is kept open during the whole lifetime of the process to each spawned process. Each spawned process chroots and drops privileges right after all needed modules are included.
+The privileged process is started as root. It opens an admin connection to the database, spawns VC children and an unprivileged child to handle incoming connections. Once all this is done the privileged process [chroots](https://www.npmjs.org/package/chroot) itself and drops privileges to the `ms` user and group. An IPC channel is kept open during the whole lifetime of the process to each spawned process. Each spawned process chroots and drops privileges right after all needed modules are included.
 
-The privileged process creates a new [OplogReader](https://github.com/Netsend/mastersync/blob/privsep/lib/oplog_reader.js) for each [spawned Versioned Collection](https://github.com/Netsend/mastersync/blob/privsep/lib/versioned_collection_exec.js). The oplog reader emits raw BSON documents and is piped to the VC instance via IPC (nodejs uses a socketpair(2)).
+The privileged process creates a new [OplogReader](https://github.com/Netsend/mastersync/blob/privsep/lib/oplog_reader.js) for each [spawned Versioned Collection](https://github.com/Netsend/mastersync/blob/privsep/lib/versioned_collection_exec.js). The oplog reader emits raw BSON documents and is piped to the VC instance via IPC (nodejs uses socketpair(2)).
 
 The privileged process uses it's IPC channel with the unprivileged connection handler to get new [auth requests](https://github.com/Netsend/mastersync/blob/privsep/lib/auth_request.js) and connections. The privileged process does the verification (bcrypt) and if successful it passes a [push request](https://github.com/Netsend/mastersync/blob/privsep/lib/push_request.js) and the connection to the accompanying VC privileged process using it's IPC channel. The VC privileged process can then start sending it's data over the received connection.
 
