@@ -26,3 +26,4 @@ This prevents:
 
 
 Discussion: https://groups.google.com/forum/#!topic/nodejs/6PDd8xU89xA
+Inspired by OpenSSH privilege separation: http://www.citi.umich.edu/u/provos/papers/privsep.pdf 
