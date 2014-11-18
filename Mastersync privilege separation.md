@@ -50,7 +50,19 @@ This mitigates:
 * VC privileged process reading anything from other databases via the oplog, since it gets it's oplog objects over stdin and does not have database credentials to access the oplog by itself.
 * Both the privileged process and the unprivileged process can be chrooted to `/var/empty`. Only VC privileged processes might need file system access, depending on application specific hooks or can be chrooted to `/var/empty` as well.
 
+**TODO**
 
-Discussion: https://groups.google.com/forum/#!topic/nodejs/6PDd8xU89xA
+* determine attack surface when using the [net](http://nodejs.org/api/net.html) module
+* determine attack surface when using socketpair for IPC ([child_process](http://nodejs.org/api/child_process.html#child_process_child_process_fork_modulepath_args_options))
+* find a way to prevent race conditions when starting a world writable UNIX domain socket, [see discussion](https://groups.google.com/forum/#!topic/nodejs/6wXjU1n9U3w)
+* better handle DoS of preauth process (maybe spawn one preauth per connection)
+* determine if different node processes running under the same user can read each others memory
 
-Inspired by OpenSSH privilege separation: http://www.citi.umich.edu/u/provos/papers/privsep.pdf 
+**Discussion**
+
+https://groups.google.com/forum/#!topic/nodejs/6PDd8xU89xA
+
+
+***
+
+Inspired by OpenSSH privilege separation: http://www.citi.umich.edu/u/provos/papers/privsep.pdf
