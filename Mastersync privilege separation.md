@@ -1,14 +1,14 @@
 Mastersync is split into three different type of processes, each with it's own set of privileges:
-* privileged ([server2](https://github.com/Netsend/mastersync/blob/privsep/server2.js) wip)
+* privileged ([vs](https://github.com/Netsend/mastersync/blob/privsep/lib/versioned_system.js) wip)
   * read password database
   * read oplog
   * fork unprivileged and VC privileged children
   * authenticate and authorize clients coming in via the unprivileged child
-* unprivileged ([preauth](https://github.com/Netsend/mastersync/blob/privsep/lib/preauth_exec.js) wip)
+* unprivileged ([preauth](https://github.com/Netsend/mastersync/blob/privsep/lib/preauth_exec.js))
   * handle incoming connections (over TCP or Unix domain socket)
   * handle auth requests (parse incoming data as a line-separated JSON stream)
   * pass auth requests to the privileged parent for verification
-* VC privilege ([Versioned Collection](https://github.com/Netsend/mastersync/blob/privsep/lib/versioned_collection_exec.js))
+* VC privilege ([vc](https://github.com/Netsend/mastersync/blob/privsep/lib/versioned_collection_exec.js))
   * write to local database
   * send requested data as BSON over authenticated incoming connections
 
@@ -20,9 +20,11 @@ The privileged process creates a new [OplogReader](https://github.com/Netsend/ma
 
 The privileged process uses it's IPC channel with the unprivileged connection handler to get new [auth requests](https://github.com/Netsend/mastersync/blob/privsep/lib/auth_request.js) and connections. The privileged process does the verification (bcrypt) and if successful it passes a [push request](https://github.com/Netsend/mastersync/blob/privsep/lib/push_request.js) and the connection to the accompanying VC privileged process using it's IPC channel. The VC privileged process can then start sending it's data over the received connection.
 
-This prevents:
-* escalation of the unprivileged process reading or writing to any database, since it has no database connection
-* VC privileged process reading anything from the oplog that is about other databases, since it gets it's oplog objects over stdin and does not have database credentials to access the oplog by itself.
+This mitigates:
+* Remote exploits of bugs in V8, libuv, OpenSSL and other bundled C/C++ code that comes with NodeJS. The code that is reachable over the network is decoupled and chrooted and can only communicate to a privileged parent via a socketpair. Only a strictly typed single JSON object is supported on this channel.
+* Escalation of the unprivileged process reading or writing to any database, since it has no database connection.
+* VC privileged process reading anything from other databases via the oplog, since it gets it's oplog objects over stdin and does not have database credentials to access the oplog by itself.
+* Both the privileged process and the unprivileged process can be chrooted to `/var/empty`. Only VC privileged processes might need file system access, depending on application specific hooks or can be chrooted to `/var/empty` as well.
 
 
 Discussion: https://groups.google.com/forum/#!topic/nodejs/6PDd8xU89xA
