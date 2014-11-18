@@ -14,7 +14,7 @@ Mastersync is split into three different type of processes, each with it's own s
 
 ![flow chart](https://www.netsend.nl/mastersync_flow_chart.svg)
 
-The privileged process is started as root. It opens an admin connection to the database, spawns VC children and an unprivileged child to handle incoming connections. Once all of this is done the privileged process chroots itself and drops privileges to the `ms` user and group. An IPC channel is kept open during the whole lifetime of the process to each spawned process. Each spawned process chroots and drops privileges right after all needed modules are included.
+The privileged process is started as root. It opens an admin connection to the database, spawns VC children and an unprivileged child to handle incoming connections. Once all this is done the privileged process chroots itself and drops privileges to the `ms` user and group. An IPC channel is kept open during the whole lifetime of the process to each spawned process. Each spawned process chroots and drops privileges right after all needed modules are included.
 
 The privileged process creates a new [OplogReader](https://github.com/Netsend/mastersync/blob/master/lib/oplog_reader.js) for each [spawned Versioned Collection](https://github.com/Netsend/mastersync/blob/master/lib/versioned_collection_exec.js). The oplog reader emits raw BSON documents and is piped to the VC instance via IPC (nodejs uses a socketpair).
 
