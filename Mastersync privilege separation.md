@@ -1,4 +1,4 @@
-Goal: mitigate exploitation of any bugs in the [bundled C/C++](https://github.com/joyent/node/tree/master/deps) code that ship with NodeJS that can be reached over the network.
+Goal: mitigate exploitation of any bugs in the [bundled C/C++](https://github.com/joyent/node/tree/master/deps) code that ship with NodeJS that can be reached over the network (V8, libuv, OpenSSL etc.).
 
 How: principle of least privilege, split privileges between system processes:
   * chroot to /var/empty
