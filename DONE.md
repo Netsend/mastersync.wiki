@@ -54,6 +54,7 @@ Privilege separation:
 * [Preventing Privilege Escalation](http://www.citi.umich.edu/u/provos/papers/privsep.pdf)
 * [Automating Isolation and Least Privilege in Web Services](https://www.princeton.edu/~ablankst/stuff/passe-sp14-final.pdf)
 * [Privman: A Library for Partitioning Applications](https://privman.googlecode.com/files/Privman-20030408.pdf)
+* http://marc.info/?l=openbsd-misc&m=126118424426538&w=1 (Chromium privsep)
 
 And checkout the imsg messaging framework:
 * ftp://ftp.irisa.fr/pub/OpenBSD/src/lib/libutil/imsg.h
