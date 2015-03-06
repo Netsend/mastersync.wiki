@@ -1,6 +1,6 @@
 ## Research auth schemes
 ### Result
-Use [bcrypt](https://www.npmjs.org/package/bcrypt), gryphon is too HTTP-centric.
+Use [bcrypt](https://www.npmjs.org/package/bcrypt), gryphon is too HTTP-centric and scrypt too new.
 
 ### Sources
 * whether to use symmetric or asymmetric auth:
@@ -11,6 +11,7 @@ Use [bcrypt](https://www.npmjs.org/package/bcrypt), gryphon is too HTTP-centric.
     * about nacl [The security impact
 of a new cryptographic library](http://cr.yp.to/highspeed/coolnacl-20120725.pdf)
   * about bcrypt rounds and scrypt in OpenBSD http://marc.info/?l=openbsd-tech&m=129249447809163&w=2
+  * about [bcrypt over scrypt for passwords](http://blog.ircmaxell.com/2014/03/why-i-dont-recommend-scrypt.html)
   * bcrypt implementation speed [bcrypt](https://www.npmjs.org/package/bcrypt-speed)
   * research bcrypt random seed weakness in different implementations:
     * https://github.com/fpirsch/twin-bcrypt/issues/2 
